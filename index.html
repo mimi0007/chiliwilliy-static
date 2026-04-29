@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChiliWillyyy — Coming Soon</title>
+<meta name="description" content="ChiliWillyyy — Halal homemade chili oil from Bangladesh. Engineered to break flavor rules. Coming soon.">
+<meta property="og:title" content="ChiliWillyyy — Coming Soon">
+<meta property="og:description" content="Halal homemade chili oil. Engineered to break flavor rules.">
+<meta property="og:image" content="assets/logo-transparent.png">
+<link rel="icon" type="image/png" href="assets/logo-transparent.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Default mood: Warm Cream */
+    --bg-1: #FDF6EE;
+    --bg-2: #F8E9DC;
+    --bg-3: #F1DCC9;
+    --chili: #A8202A;
+    --chili-deep: #821820;
+    --ink: #2A1A14;
+    --ink-soft: #5A4438;
+    --ink-faint: rgba(42, 26, 20, 0.5);
+    --rule: rgba(42, 26, 20, 0.15);
+    --input-bg: rgba(255,255,255,0.6);
+    --input-bg-focus: rgba(255,255,255,0.9);
+    --chili-opacity: 0.08;
+
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+
+  /* ─── MOOD: Midnight Kitchen ─── */
+  body.mood-midnight {
+    --bg-1: #1a0e0a;
+    --bg-2: #2a1813;
+    --bg-3: #3a201a;
+    --chili: #E5564E;
+    --chili-deep: #C44A4A;
+    --ink: #F8E9DC;
+    --ink-soft: #C9B5A6;
+    --ink-faint: rgba(248, 233, 220, 0.5);
+    --rule: rgba(248, 233, 220, 0.15);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-bg-focus: rgba(255,255,255,0.12);
+    --chili-opacity: 0.14;
+  }
+
+  /* ─── MOOD: Sun-Dried ─── */
+  body.mood-sundried {
+    --bg-1: #FFF5DE;
+    --bg-2: #FCE8B6;
+    --bg-3: #F5CC85;
+    --chili: #B83C2A;
+    --chili-deep: #8B2818;
+    --ink: #3A2418;
+    --ink-soft: #6A4A30;
+    --ink-faint: rgba(58, 36, 24, 0.5);
+    --rule: rgba(58, 36, 24, 0.18);
+    --input-bg: rgba(255,255,255,0.55);
+    --input-bg-focus: rgba(255,255,255,0.85);
+    --chili-opacity: 0.10;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { min-height: 100%; }
+  body {
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background 0.6s ease, color 0.6s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  input { font-family: inherit; }
+
+  .page {
+    position: relative;
+    min-height: 100vh;
+    padding: 40px 56px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── Header ─── */
+  .header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .domain {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  /* ─── Coming Soon — bold ecommerce announcement ─── */
+  .coming-soon-banner {
+    display: inline-flex;
+    align-items: stretch;
+    align-self: flex-start;
+    border: 1.5px solid var(--chili);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--mono);
+    background: color-mix(in oklab, var(--chili) 6%, transparent);
+    box-shadow: 0 12px 32px -16px color-mix(in oklab, var(--chili) 60%, transparent);
+  }
+  .coming-soon-banner .cs-tag {
+    background: var(--chili);
+    color: #FDF6EE;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .coming-soon-banner .cs-dot {
+    width: 7px; height: 7px;
+    background: #FDF6EE;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  body.motion-still .coming-soon-banner .cs-dot { animation: none; }
+  .coming-soon-banner .cs-text {
+    padding: 10px 18px 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--chili-deep);
+    white-space: nowrap;
+  }
+  body.mood-midnight .coming-soon-banner .cs-text { color: var(--chili); }
+  .coming-soon-banner .cs-text strong {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+  .coming-soon-banner .cs-divider {
+    width: 1px;
+    background: color-mix(in oklab, var(--chili) 30%, transparent);
+  }
+  /* Hero composition: scale up the banner */
+  body.comp-hero .coming-soon-banner { transform: scale(1.15); transform-origin: center; }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 12px;
+    background: color-mix(in oklab, var(--chili) 10%, transparent);
+    border: 1px solid color-mix(in oklab, var(--chili) 22%, transparent);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--chili);
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--chili);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ─── Main — composition variants ─── */
+  .main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    align-items: center;
+    gap: 56px;
+    padding: 24px;
+  }
+
+  /* COMPOSITION: editorial (default) — split */
+  body.comp-editorial .main {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  /* COMPOSITION: stacked — centered magazine */
+  body.comp-stacked .main {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 32px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  body.comp-stacked .brand {
+    align-items: center;
+  }
+  body.comp-stacked .brand img { margin: 0; }
+  body.comp-stacked .tagline { padding-left: 0; text-align: center; }
+  body.comp-stacked .message {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+    padding-top: 28px;
+    align-items: center;
+    width: 100%;
+  }
+  body.comp-stacked .message-inner,
+  body.comp-stacked .signup-block {
+    padding-left: 0;
+    align-items: center;
+  }
+  body.comp-stacked .lede { margin: 0 auto; }
+  body.comp-stacked .email-form { margin: 0 auto; }
+
+  /* COMPOSITION: hero — huge logo, minimal text */
+  body.comp-hero .main {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  body.comp-hero .brand {
+    align-items: center;
+  }
+  body.comp-hero .brand img {
+    max-width: 720px;
+    margin: 0;
+  }
+  body.comp-hero .tagline {
+    font-size: 26px;
+    text-align: center;
+    padding-left: 0;
+    max-width: 520px;
+  }
+  body.comp-hero .message {
+    border-left: none;
+    align-items: center;
+    width: 100%;
+  }
+  body.comp-hero .message-inner {
+    padding-left: 0;
+    align-items: center;
+  }
+  body.comp-hero .headline,
+  body.comp-hero .lede,
+  body.comp-hero .chapter { display: none; }
+  body.comp-hero .signup-block {
+    padding-left: 0;
+    align-items: center;
+  }
+  body.comp-hero .email-form { margin: 0 auto; }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .brand img {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin-left: -16px;
+    transition: max-width 0.5s ease, filter 0.6s ease;
+  }
+  body.mood-midnight .brand img {
+    /* Logo originally cream-bg; in dark mood, screen blend lifts it */
+    filter: drop-shadow(0 0 40px rgba(229, 86, 78, 0.25));
+  }
+  .tagline {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.35;
+    font-style: italic;
+    color: var(--chili-deep);
+    max-width: 360px;
+    padding-left: 4px;
+  }
+  body.mood-midnight .tagline { color: var(--chili); }
+
+  .message {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-left: 1px solid var(--rule);
+  }
+  .message-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 36px;
+  }
+  .chapter {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chili);
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 1.04;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .headline em {
+    color: var(--chili);
+    font-style: italic;
+  }
+  .lede {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .signup-block {
+    padding-left: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .signup-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ─── Form ─── */
+  .email-form {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    max-width: 440px;
+  }
+  .email-input {
+    flex: 1;
+    height: 48px;
+    padding: 0 18px;
+    background: var(--input-bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .email-input::placeholder { color: var(--ink-faint); }
+  .email-input:focus { border-color: var(--chili); background: var(--input-bg-focus); }
+  .email-submit {
+    height: 48px;
+    padding: 0 24px;
+    background: var(--chili);
+    color: #FDF6EE;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .email-submit:hover { background: var(--chili-deep); }
+  .email-submit:active { transform: scale(0.98); }
+  .email-submit.success { background: oklch(0.62 0.08 35); }
+
+  /* ─── Footer ─── */
+  .footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: color-mix(in oklab, var(--chili) 5%, transparent);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: center;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  body.mood-midnight .footer {
+    background: color-mix(in oklab, var(--chili) 10%, transparent);
+  }
+  .footer-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .footer-block.center {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-block.right {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .footer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .footer-value {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .footer-value.muted { color: var(--ink-soft); font-weight: 400; font-size: 12px; }
+  a.footer-value:hover { color: var(--chili); }
+  .footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid color-mix(in oklab, var(--chili) 30%, transparent);
+    border-radius: 999px;
+    color: var(--chili);
+    font-weight: 500;
+    font-size: 13px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .footer-social-link:hover {
+    background: color-mix(in oklab, var(--chili) 12%, transparent);
+    border-color: var(--chili);
+  }
+  .footer-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .footer-mark::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--chili);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* ─── Motion layers ─── */
+  .motion-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* DRIFTING — chili silhouettes, gentle float */
+  .drift-chili {
+    position: absolute;
+    opacity: var(--chili-opacity);
+    animation: drift linear infinite;
+    will-change: transform;
+  }
+  @keyframes drift {
+    0%   { transform: translate(0,0) rotate(var(--rot, 0deg)); }
+    50%  { transform: translate(var(--dx, 30px), var(--dy, -20px)) rotate(calc(var(--rot, 0deg) + 8deg)); }
+    100% { transform: translate(0,0) rotate(var(--rot, 0deg)); }
+  }
+
+  /* EMBERS — small particles rising from bottom */
+  .ember {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--chili) 0%, color-mix(in oklab, var(--chili) 0%, transparent) 70%);
+    opacity: 0;
+    animation: rise linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.9; }
+    50%  { transform: translate(var(--drift, 20px), -50vh) scale(1); opacity: 0.7; }
+    100% { transform: translate(calc(var(--drift, 20px) * 1.6), -110vh) scale(0.4); opacity: 0; }
+  }
+
+  /* STILL — no animation (motion-still hides motion-layer entirely) */
+  body.motion-still .motion-layer { display: none; }
+  body.motion-still .status-dot { animation: none; }
+
+  /* Hide whichever motion layer isn't active */
+  body:not(.motion-drifting) .layer-drift { display: none; }
+  body:not(.motion-embers) .layer-embers { display: none; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .page { padding: 28px 24px; }
+    .main, body.comp-editorial .main {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 12px 0;
+    }
+    .header { justify-content: center; }
+    .brand img { max-width: 320px; margin: 0 auto; }
+    .brand { text-align: center; align-items: center; }
+    .tagline { text-align: center; padding-left: 0; }
+    .message {
+      border-left: none;
+      border-top: 1px solid var(--rule);
+      padding-top: 28px;
+      align-items: center;
+      text-align: center;
+    }
+    .message-inner { padding-left: 0; align-items: center; text-align: center; }
+    .signup-block { padding-left: 0; align-items: center; }
+    .headline { font-size: 38px; text-align: center; }
+    .lede { text-align: center; margin: 0 auto; }
+    .coming-soon-banner { align-self: center; }
+    .email-form { margin: 0 auto; }
+    body.comp-hero .brand img { max-width: 360px; }
+    body.comp-hero .tagline { font-size: 20px; }
+    .footer {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 20px;
+    }
+    .footer-block, .footer-block.center, .footer-block.right {
+      align-items: center;
+      text-align: center;
+    }
+  }
+  @media (max-width: 480px) {
+    .page { padding: 20px 16px; }
+    .main { gap: 24px; }
+    .headline { font-size: 28px; }
+    .tagline { font-size: 18px; max-width: 100%; }
+    .lede { font-size: 14px; }
+    .coming-soon-banner { max-width: 100%; width: 100%; flex-wrap: wrap; justify-content: center; }
+    .coming-soon-banner .cs-tag { font-size: 10px; padding: 8px 12px; width: 100%; justify-content: center; }
+    .coming-soon-banner .cs-text { white-space: normal; font-size: 12px; padding: 8px 12px; }
+    .email-form { flex-direction: column; }
+    .email-submit { width: 100%; }
+    .header { flex-direction: column; align-items: center; gap: 12px; }
+    .footer-social-link { max-width: 100%; overflow: hidden; }
+  }
+</style>
+</head>
+<body class="mood-cream comp-editorial motion-drifting">
+
+<div class="page">
+  <!-- Motion: drifting chilies. 9 peppers pre-positioned for visual balance.
+       Each: top/left placement; --rot/--dx/--dy for drift path; duration/delay for timing. -->
+  <div class="motion-layer layer-drift" aria-hidden="true">
+    <div class="drift-chili" style="top:8%;  left:6%;  --rot:-25deg; --dx:30px;  --dy:-15px; animation-duration:18s; animation-delay:0s;">
+      <svg width="38" height="88" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:18%; left:82%; --rot:35deg;  --dx:-25px; --dy:20px;  animation-duration:22s; animation-delay:1s;">
+      <svg width="52" height="120" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:32%; left:12%; --rot:55deg;  --dx:20px;  --dy:25px;  animation-duration:16s; animation-delay:3s;">
+      <svg width="30" height="70" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:48%; left:88%; --rot:-45deg; --dx:-30px; --dy:-20px; animation-duration:20s; animation-delay:2s;">
+      <svg width="36" height="84" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:62%; left:4%;  --rot:15deg;  --dx:35px;  --dy:-10px; animation-duration:24s; animation-delay:4s;">
+      <svg width="44" height="100" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:72%; left:76%; --rot:-65deg; --dx:-15px; --dy:-25px; animation-duration:17s; animation-delay:1.5s;">
+      <svg width="28" height="64" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:85%; left:30%; --rot:25deg;  --dx:25px;  --dy:15px;  animation-duration:19s; animation-delay:2.5s;">
+      <svg width="34" height="78" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:5%;  left:48%; --rot:75deg;  --dx:-20px; --dy:20px;  animation-duration:21s; animation-delay:0.5s;">
+      <svg width="26" height="60" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="drift-chili" style="top:92%; left:62%; --rot:-20deg; --dx:30px;  --dy:-15px; animation-duration:23s; animation-delay:3.5s;">
+      <svg width="40" height="92" viewBox="0 0 60 140"><path d="M 28 8 Q 24 4 18 4 Q 14 4 12 7" stroke="#3E5126" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M 22 10 Q 26 14 30 16 Q 34 14 36 10 Q 32 12 28 12 Q 24 12 22 10 Z" fill="#3E5126"/><path d="M 24 14 Q 36 14 38 22 Q 40 32 39 46 Q 38 62 36 78 Q 34 96 30 112 Q 27 124 25 132 Q 24 136 22 134 Q 20 130 19 122 Q 18 108 19 92 Q 20 74 21 58 Q 22 42 22 30 Q 22 20 24 14 Z" fill="currentColor"/><path d="M 26 22 Q 30 36 31 56 Q 31 76 29 96" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+  </div>
+
+  <!-- Motion: embers (rising particles, generated by JS to spread across full width) -->
+  <div class="motion-layer layer-embers" id="embers-layer" aria-hidden="true"></div>
+
+  <style>
+    .drift-chili svg { color: var(--chili); }
+  </style>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="domain">chiliwillyyy.com</span>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="brand">
+      <img src="assets/logo-transparent.png" alt="ChiliWillyyy">
+      <p class="tagline">"Halal homemade food with care and effort."</p>
+    </div>
+
+    <div class="message">
+      <div class="message-inner">
+        <span class="coming-soon-banner" role="status">
+          <span class="cs-tag"><span class="cs-dot"></span>Coming Soon</span>
+          <span class="cs-text"><strong>Online shop</strong> launching shortly</span>
+        </span>
+        <h1 class="headline">Engineered to <em>break</em> flavor rules.</h1>
+        <p class="lede">
+          Halal, homemade chili oil — made fresh in Bangladesh. Our shop is being built; drop your email and we'll let you know the moment it opens.
+        </p>
+      </div>
+
+      <div class="signup-block">
+        <span class="signup-label">Notify me at launch</span>
+        <form class="email-form" id="signup-form">
+          <input
+            class="email-input"
+            type="email"
+            name="email"
+            id="email-input"
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          >
+          <button class="email-submit" type="submit" id="email-submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-block">
+      <span class="footer-label">Get in touch</span>
+      <a class="footer-value" href="/cdn-cgi/l/email-protection#e58d8089898acb868d8c898c928c89899c9c9ca58288848c89cb868a88"><span class="__cf_email__" data-cfemail="a1c9c4cdcdce8fc2c9c8cdc8d6c8cdcdd8d8d8e1c6ccc0c8cd8fc2cecc">hello.chiliwillyyy@gmail.com</span></a>
+      <a class="footer-value muted" href="tel:+8801813044695">+880 1813 044695</a>
+    </div>
+
+    <div class="footer-block center">
+      <span class="footer-label">Follow</span>
+      <a href="https://www.facebook.com/chiliwillyyyofficial/" target="_blank" rel="noopener" class="footer-social-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.25-1.5 1.55-1.5H16.5V4.4c-.27-.04-1.2-.12-2.3-.12-2.3 0-3.85 1.4-3.85 3.95V10.5H7.8v3h2.55V21h3.15Z"/>
+        </svg>
+        chiliwillyyyofficial
+      </a>
+    </div>
+
+    <div class="footer-block right">
+      <span class="footer-mark">Made with love in Bangladesh</span>
+      <span class="footer-value muted">© 2026 ChiliWillyyy</span>
+    </div>
+  </footer>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Email signup — placeholder. Replace `submitEmail` with Formspree / Mailchimp / your endpoint.
+  const form = document.getElementById('signup-form');
+  const input = document.getElementById('email-input');
+  const button = document.getElementById('email-submit');
+
+  async function submitEmail(email) {
+    // TODO: wire to your service. Example for Formspree:
+    // return fetch('https://formspree.io/f/YOUR_ID', { method:'POST',
+    //   headers:{'Accept':'application/json','Content-Type':'application/json'},
+    //   body: JSON.stringify({ email }) });
+    return new Promise(r => setTimeout(r, 600));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) return;
+    button.textContent = '...';
+    button.disabled = true;
+    try {
+      await submitEmail(email);
+      button.textContent = '✓ Added';
+      button.classList.add('success');
+      input.value = '';
+      input.placeholder = "Thanks — you're on the list.";
+    } catch (err) {
+      button.textContent = 'Try Again';
+      button.disabled = false;
+    }
+  });
+
+  // ─── Embers: spawn 30 particles with randomized horizontal positions and delays ───
+  (function spawnEmbers() {
+    const layer = document.getElementById('embers-layer');
+    if (!layer) return;
+    const N = 30;
+    for (let i = 0; i < N; i++) {
+      const e = document.createElement('div');
+      e.className = 'ember';
+      const left = Math.random() * 100;
+      const dur = 6 + Math.random() * 8;          // 6–14s rise time
+      const delay = -Math.random() * dur;         // negative for staggered start
+      const drift = (Math.random() * 80 - 40);    // ±40px sideways drift
+      const size = 3 + Math.random() * 4;         // 3–7px
+      e.style.left = left + '%';
+      e.style.width = size + 'px';
+      e.style.height = size + 'px';
+      e.style.animationDuration = dur + 's';
+      e.style.animationDelay = delay + 's';
+      e.style.setProperty('--drift', drift + 'px');
+      layer.appendChild(e);
+    }
+  })();
+
+  // ─── Apply tweaks: mood / composition / motion via body classes ───
+  // The Tweaks panel (loaded below) calls applyTweaks(); production users without
+  // the editor get the defaults baked into <body class="...">.
+  window.applyTweaks = function (t) {
+    const b = document.body;
+    b.classList.remove('mood-cream','mood-midnight','mood-sundried');
+    b.classList.add('mood-' + (t.mood || 'cream'));
+    b.classList.remove('comp-editorial','comp-stacked','comp-hero');
+    b.classList.add('comp-' + (t.composition || 'editorial'));
+    b.classList.remove('motion-drifting','motion-embers','motion-still');
+    b.classList.add('motion-' + (t.motion || 'drifting'));
+  };
+</script>
+
+<!-- ─────────────────────────────────────────────────────────────────────── -->
+<!-- TWEAKS PANEL (editor-only). Safe to leave in production — it lies dormant -->
+<!-- unless the host posts __activate_edit_mode. To strip for prod, delete    -->
+<!-- everything between TWEAKS-START and TWEAKS-END.                          -->
+<!-- ─────────────────────────────────────────────────────────────────────── -->
+<!-- TWEAKS-START -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<div id="tweaks-root"></div>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "mood": "cream",
+  "composition": "editorial",
+  "motion": "drifting"
+}/*EDITMODE-END*/;
+
+function TweaksApp() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Apply on every change (and on mount).
+  React.useEffect(() => {
+    if (window.applyTweaks) window.applyTweaks(t);
+  }, [t.mood, t.composition, t.motion]);
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Mood" />
+      <TweakRadio
+        label="Palette"
+        value={t.mood}
+        options={[
+          { value: 'cream',    label: 'Warm Cream' },
+          { value: 'midnight', label: 'Midnight' },
+          { value: 'sundried', label: 'Sun-Dried' },
+        ]}
+        onChange={(v) => setTweak('mood', v)}
+      />
+
+      <TweakSection label="Composition" />
+      <TweakRadio
+        label="Layout"
+        value={t.composition}
+        options={[
+          { value: 'editorial', label: 'Editorial' },
+          { value: 'stacked',   label: 'Stacked' },
+          { value: 'hero',      label: 'Hero' },
+        ]}
+        onChange={(v) => setTweak('composition', v)}
+      />
+
+      <TweakSection label="Motion" />
+      <TweakRadio
+        label="Background"
+        value={t.motion}
+        options={[
+          { value: 'drifting', label: 'Drifting' },
+          { value: 'embers',   label: 'Embers' },
+          { value: 'still',    label: 'Still' },
+        ]}
+        onChange={(v) => setTweak('motion', v)}
+      />
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<TweaksApp />);
+
+// Apply baked-in defaults immediately too (so the page renders correctly even
+// before React mounts, in case defaults differ from the body classes above).
+if (window.applyTweaks) window.applyTweaks(TWEAK_DEFAULTS);
+</script>
+<!-- TWEAKS-END -->
+
+</body>
+</html>
